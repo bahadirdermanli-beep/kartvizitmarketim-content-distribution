@@ -1,3 +1,2 @@
-# Add one KartvizitMarketim URL per line.
-# Example:
-# https://www.kartvizitmarketim.com/blog/
+# Boş bırakıldığında site haritası, blog listelemesi ve mağaza içerik sayfaları otomatik keşfedilir.
+# Belirli sayfaları önceliklendirmek istersen https://www.kartvizitmarketim.com/.... biçiminde URL ekle.
