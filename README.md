@@ -1,16 +1,17 @@
 # KartvizitMarketim Content Distribution
 
-Ethical content repurposing and distribution workflow for KartvizitMarketim. This project creates platform-specific drafts from source articles; it does not auto-post spam or mass backlink submissions.
+KartvizitMarketim ürün, kategori ve blog içeriklerinden platformlara uygun içerik dağıtım taslakları üretir. Spam backlink gönderimi veya otomatik yayın yapmaz.
 
-## Workflow
-- Runs daily and manually on GitHub Actions.
-- Reads source URLs from `sources.txt` (one URL per line).
-- Produces original draft bundles in `output/` (Markdown and JSON).
-- Drafts are reviewed before publishing. Platform posting is manual unless an official API integration is configured.
+## Kapsam
+- Site haritasından ürün ve kategori URL'lerini otomatik keşfeder.
+- Blog listesindeki yazıları ve sayfalamayı keşfeder.
+- Kaynak URL'ler `sources.txt` içinde elle tanımlanırsa onlar kullanılır; dosya boşsa otomatik keşif devreye girer.
+- Pinterest, Tumblr, Medium, Reddit ve Blogger için özgünleştirme gerektiren taslak paketleri üretir.
+- Günlük GitHub Actions çalışması ve elle çalıştırma desteklenir.
+- Çıktılar Actions artifact olarak indirilir.
 
-## Setup
-1. Edit `sources.txt` and add KartvizitMarketim blog/product/category URLs.
-2. Actions runs daily at 07:00 UTC and can also be run manually.
-3. Download the `content-drafts` artifact from the Actions run.
+## Güvenli kullanım
+Taslaklar gözden geçirilmeden kopyala-yapıştır ile yayınlanmamalıdır. Her platformun kendi kuralları ve link politikaları kontrol edilmelidir. Aynı metni her yere çoğaltmak yerine platforma özgü özgün içerik hazırlanmalıdır.
 
-No credentials or secrets are required for the initial version.
+## Çalıştırma
+GitHub > Actions > Content Distribution Drafts > Run workflow. Günlük zamanlama 07:00 UTC'dir.
