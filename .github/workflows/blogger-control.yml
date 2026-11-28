@@ -1,0 +1,37 @@
+name: Blogger Remote Control
+on:
+  schedule:
+    - cron: '45 7,10,13 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Blogger command'
+        required: true
+        default: 'status'
+        type: choice
+        options:
+          - status
+          - ensure_today
+  push:
+    branches: [main]
+    paths:
+      - 'blogger/request.json'
+permissions:
+  contents: read
+  statuses: write
+concurrency:
+  group: blogger-remote-control
+  cancel-in-progress: false
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify or recover daily Blogger publication
+        env:
+          BLOGGER_WEBAPP_URL: ${{ secrets.BLOGGER_WEBAPP_URL }}
+          BLOGGER_CONTROL_SECRET: ${{ secrets.BLOGGER_CONTROL_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+          REQUESTED_ACTION: ${{ inputs.action }}
+        run: python3 blogger/control.py
