@@ -1,4 +1,4 @@
 {
-  "action": "status",
-  "request_id": "initial-setup"
+  "action": "ensure_today",
+  "request_id": "2026-11-29-100252-daily"
 }
